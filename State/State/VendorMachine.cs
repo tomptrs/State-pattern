@@ -1,0 +1,127 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace State
+{
+    enum state
+    {
+        GEEN_MUNTSTUK,
+        MUNTSTUK_IN,
+        SNOEP_AANKOOP,
+        SNOEP_UITVERKOCHT
+    }
+
+    internal class VendorMachine
+    {
+        int m_Count = 0;
+        state theState = state.GEEN_MUNTSTUK;
+
+        public VendorMachine(int count)
+        {
+            m_Count = count;
+            Console.WriteLine(theState.ToString());
+        }
+
+        public void PrintCurrentState()
+        {
+            Console.WriteLine(theState.ToString());
+        }
+
+        public void VoerMuntStukIn()
+        {
+            if (theState == state.GEEN_MUNTSTUK)
+            {
+                Console.WriteLine("Muntstuk in machine");
+                theState = state.MUNTSTUK_IN;  //Hier veranderen we van state!
+            }
+            else if (theState == state.MUNTSTUK_IN)
+            {
+
+                Console.WriteLine("Je kan niet opnieuw muntstuk invoeren");
+            }
+            else if (theState == state.SNOEP_AANKOOP)
+            {
+                Console.WriteLine("Wachte even, je krijgt reeds een snoepje...");
+            }
+            else if (theState == state.SNOEP_UITVERKOCHT)
+            {
+                Console.WriteLine("Je kan geen snoep kopen, machine uitverkocht");
+            }
+        }
+
+        public void Eject()
+        {
+            if (theState == state.GEEN_MUNTSTUK)
+            {
+                Console.WriteLine("Je hebt geen muntstuk ingevoerd");
+            }
+            else if (theState == state.MUNTSTUK_IN)
+            {
+                theState = state.GEEN_MUNTSTUK;                               //Hier veranderen we van state!
+                Console.WriteLine("muntstuk wordt teruggegeven");
+            }
+            else if (theState == state.SNOEP_AANKOOP)
+            {
+                Console.WriteLine("Sorry, je hebt reeds aan het rad gedraaid");
+            }
+            else if (theState == state.SNOEP_UITVERKOCHT)
+            {
+                Console.WriteLine("Je hebt geen muntstuk ingevoerd");
+            }
+        }
+
+        public void DraaiRad()
+        {
+            if (theState == state.GEEN_MUNTSTUK)
+            {
+                Console.WriteLine("Je kan niet draaien, geen muntstuk ingevoerd");
+            }
+            else if (theState == state.MUNTSTUK_IN)
+            {
+                theState = state.SNOEP_AANKOOP;                               //Hier veranderen we van state!
+                Console.WriteLine("welkom snoepje..");
+                Teruggave();
+            }
+            else if (theState == state.SNOEP_AANKOOP)
+            {
+                Console.WriteLine("Sorry, je hebt reeds aan het rad gedraaid");
+            }
+            else if (theState == state.SNOEP_UITVERKOCHT)
+            {
+                Console.WriteLine("snoep uitverkocht");
+            }
+        }
+
+        public void Teruggave()
+        {
+            if (theState == state.GEEN_MUNTSTUK)
+            {
+                Console.WriteLine("eerst betalen..");
+            }
+            else if (theState == state.MUNTSTUK_IN)
+            {
+                theState = state.SNOEP_AANKOOP;                               //Hier veranderen we van state!
+                Console.WriteLine("welkom snoepje..");
+                Teruggave();
+            }
+            else if (theState == state.SNOEP_AANKOOP)
+            {
+                Console.WriteLine("Hier komt het snoepje");
+                m_Count--;
+
+                if (m_Count == 0)
+                    theState = state.SNOEP_UITVERKOCHT;
+                else
+                    theState = state.GEEN_MUNTSTUK;
+            }
+            else if (theState == state.SNOEP_UITVERKOCHT)
+            {
+                Console.WriteLine("return error, deze state kan niet voorkomen");
+            }
+
+        }
+    }
+}
