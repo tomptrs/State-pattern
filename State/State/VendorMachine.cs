@@ -11,7 +11,8 @@ namespace State
         GEEN_MUNTSTUK,
         MUNTSTUK_IN,
         SNOEP_AANKOOP,
-        SNOEP_UITVERKOCHT
+        SNOEP_UITVERKOCHT, 
+        WINNER
     }
 
     internal class VendorMachine
@@ -50,6 +51,10 @@ namespace State
             {
                 Console.WriteLine("Je kan geen snoep kopen, machine uitverkocht");
             }
+            else if (theState == state.WINNER)
+            {
+                Console.WriteLine("je kan momenteel niet in winner state zitten");
+            }
         }
 
         public void Eject()
@@ -70,6 +75,10 @@ namespace State
             else if (theState == state.SNOEP_UITVERKOCHT)
             {
                 Console.WriteLine("Je hebt geen muntstuk ingevoerd");
+            }
+            else if (theState == state.WINNER)
+            {
+                Console.WriteLine("Je kan niet in winner state zitten");
             }
         }
 
@@ -93,6 +102,10 @@ namespace State
             {
                 Console.WriteLine("snoep uitverkocht");
             }
+            else if(theState == state.WINNER)
+            {
+                Console.WriteLine("je kan niet in winner state zitten");
+            }
         }
 
         public void Teruggave()
@@ -114,12 +127,28 @@ namespace State
 
                 if (m_Count == 0)
                     theState = state.SNOEP_UITVERKOCHT;
+                else if (m_Count % 10 == 0)
+                {
+                    theState = state.WINNER;
+                    Teruggave();
+                }
+
                 else
                     theState = state.GEEN_MUNTSTUK;
             }
             else if (theState == state.SNOEP_UITVERKOCHT)
             {
                 Console.WriteLine("return error, deze state kan niet voorkomen");
+            }
+            else if(theState == state.WINNER)
+            {
+                Console.WriteLine("Proficiat, je bent een winnaar");
+                m_Count--;
+                if (m_Count == 0)
+                    theState = state.SNOEP_UITVERKOCHT;
+                
+                else
+                    theState = state.GEEN_MUNTSTUK;
             }
 
         }
